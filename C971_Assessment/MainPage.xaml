@@ -61,7 +61,7 @@
             <Label
                 SemanticProperties.HeadingLevel="Level1"
                 Style="{StaticResource Headline}"
-                Text="Hello, Zucchini!" />
+                Text="Hello, BIG FLOPPA!" />
 
             <Label
                 SemanticProperties.Description="Welcome to dot net Multi platform App U I"
