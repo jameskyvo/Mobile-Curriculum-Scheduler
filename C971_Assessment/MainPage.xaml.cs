@@ -19,13 +19,16 @@ namespace C971_Assessment
             await _database.Init();
 
             // Populate with 18 instructors
-            List<Instructor> instructors = await _database.PopulateInstructors();
+            await _database.PopulateInstructors();
 
             // Have three terms
-            _database.PopulateTerms();
+            await _database.PopulateTerms();
 
             // Have a class for each instructor
-            _database.PopulateCourses();
+            List<Course> courses = await _database.PopulateCourses();
+
+            // Have two assessments for each course, one a PA and one an OA
+            await _database.PopulateAssessments(courses);
         }
 
         //private void OnCounterClicked(object? sender, EventArgs e)

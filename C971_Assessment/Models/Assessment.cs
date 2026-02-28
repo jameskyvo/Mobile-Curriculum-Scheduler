@@ -12,6 +12,8 @@ namespace C971_Assessment
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
         [NotNull]
+        public int CourseId { get; set; }
+        [NotNull]
         public string Name { get; set; }
         [NotNull]
         public AssessmentType Type { get; set; }

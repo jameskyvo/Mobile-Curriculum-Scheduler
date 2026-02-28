@@ -86,7 +86,7 @@ public class DatabaseService
         return instructors;
     }
 
-    internal async void PopulateTerms()
+    internal async Task PopulateTerms()
     {
         List<Term> terms = new List<Term>
         {
@@ -101,7 +101,7 @@ public class DatabaseService
         }
     }
 
-    internal async Task PopulateCourses()
+    internal async Task<List<Course>> PopulateCourses()
     {
         List<Course> courses = new List<Course>
         {
@@ -132,6 +132,20 @@ public class DatabaseService
         foreach (Course course in courses)
         {
             await AddAsync(course);
+        }
+
+        return courses;
+    }
+
+    internal async Task PopulateAssessments(List<Course> courses)
+    {
+        foreach (Course course in courses)
+        {
+            var assementPerformance = new Assessment { Name = $"{course.Name} PA", CourseId = course.Id, Start = course.AnticipatedStart, End = course.AnticipatedEnd, Type = AssessmentType.Performance, MinutesBeforeNotification = 30 };
+            var assementObjective = new Assessment { Name = $"{course.Name} OA", CourseId = course.Id, Start = course.AnticipatedStart, End = course.AnticipatedEnd, Type = AssessmentType.Objective, MinutesBeforeNotification = 30 };
+
+            await AddAsync(assementPerformance);
+            await AddAsync(assementObjective);
         }
     }
 }
