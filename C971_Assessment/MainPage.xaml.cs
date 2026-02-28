@@ -18,13 +18,16 @@ namespace C971_Assessment
             // Ensure DB is initialized and table created
             await _database.Init();
 
-            Instructor instructor = new Instructor();
+            // Populate with 18 instructors
+            List<Instructor> instructors = await _database.PopulateInstructors();
 
-            instructor.Email = "Email@gmail.com";
-            instructor.Name = "John Doe";
-            instructor.Phone = "555-555-5555";
+            // Have three terms
+            _database.PopulateTerms();
 
-            await _database.AddAsync(instructor);
+            // Have a class for each instructor
+            _database.PopulateCourses(instructors);
+            // Assign 6 classes to each terms
+
         }
 
         //private void OnCounterClicked(object? sender, EventArgs e)

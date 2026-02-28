@@ -15,8 +15,8 @@ namespace C971_Assessment
         public string Name { get; set; }
         [NotNull]
         public AssessmentType Type { get; set; }
-        public DateTime Start { get; set; }
-        public DateTime End { get; set; }
+        public string? Start { get; set; }
+        public string? End { get; set; }
         public int MinutesBeforeNotification { get; set; }
     }
 

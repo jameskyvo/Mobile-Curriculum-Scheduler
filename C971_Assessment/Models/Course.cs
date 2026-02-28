@@ -12,11 +12,11 @@ namespace C971_Assessment
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
         public string Name { get; set; }
-        public DateTime AnticipatedStart { get; set; }
-        public DateTime AnticipatedEnd { get; set; }
+        public string? AnticipatedStart { get; set; }
+        public string? AnticipatedEnd { get; set; }
         public Status CourseStatus { get; set; }
         public string? OptionalNotes { get; set; }
-        public DateTime DueDate { get; set; }
+        public string? DueDate { get; set; }
         [NotNull]
         public int InstructorId { get; set; }
         [NotNull]
