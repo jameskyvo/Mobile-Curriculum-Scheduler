@@ -25,9 +25,7 @@ namespace C971_Assessment
             _database.PopulateTerms();
 
             // Have a class for each instructor
-            _database.PopulateCourses(instructors);
-            // Assign 6 classes to each terms
-
+            _database.PopulateCourses();
         }
 
         //private void OnCounterClicked(object? sender, EventArgs e)
