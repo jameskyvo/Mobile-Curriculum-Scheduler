@@ -5,10 +5,12 @@ namespace C971_Assessment
     public partial class MainPage : ContentPage
     {
         private readonly DatabaseService _database;
+        private readonly DatabasePopulator _dbPopulator;
         public MainPage(DatabaseService database)
         {
             InitializeComponent();
             _database = database;
+            _dbPopulator = new DatabasePopulator(_database);
         }
 
         protected override async void OnAppearing()
@@ -19,16 +21,16 @@ namespace C971_Assessment
             await _database.Init();
 
             // Populate with 18 instructors
-            await _database.PopulateInstructors();
+            await _dbPopulator.PopulateInstructors();
 
             // Have three terms
-            await _database.PopulateTerms();
+            await _dbPopulator.PopulateTerms();
 
             // Have a class for each instructor
-            List<Course> courses = await _database.PopulateCourses();
+            List<Course> courses = await _dbPopulator.PopulateCourses();
 
             // Have two assessments for each course, one a PA and one an OA
-            await _database.PopulateAssessments(courses);
+            await _dbPopulator.PopulateAssessments(courses);
         }
 
         //private void OnCounterClicked(object? sender, EventArgs e)
