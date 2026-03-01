@@ -13,25 +13,6 @@ namespace C971_Assessment
             _dbPopulator = new DatabasePopulator(_database);
         }
 
-        protected override async void OnAppearing()
-        {
-            base.OnAppearing();
-
-            // Ensure DB is initialized and table created
-            await _database.Init();
-
-            // Populate with 18 instructors
-            await _dbPopulator.PopulateInstructors();
-
-            // Have three terms
-            await _dbPopulator.PopulateTerms();
-
-            // Have a class for each instructor
-            List<Course> courses = await _dbPopulator.PopulateCourses();
-
-            // Have two assessments for each course, one a PA and one an OA
-            await _dbPopulator.PopulateAssessments(courses);
-        }
 
         //private void OnCounterClicked(object? sender, EventArgs e)
         //{
