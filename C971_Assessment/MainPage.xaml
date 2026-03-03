@@ -7,72 +7,17 @@
     <ScrollView>
         <VerticalStackLayout Padding="30,0" Spacing="25">
             <HorizontalStackLayout Padding="5,0" Spacing="5">
-                <Button
-                    x:Name="CompletedBtn"
-                    HorizontalOptions="Start"
-                    SemanticProperties.Hint="Shows all completed courses."
-                    Text="Completed"
-                    VerticalOptions="Start" />
-
-                <Button
-                    x:Name="Term1Btn"
-                    HorizontalOptions="Start"
-                    SemanticProperties.Hint="Shows term 1 courses."
-                    Text="Term 1"
-                    VerticalOptions="Start" />
-
-                <Button
-                    x:Name="Term2Btn"
-                    HorizontalOptions="Start"
-                    SemanticProperties.Hint="Shows term 2 courses."
-                    Text="Term 2"
-                    VerticalOptions="Start" />
-                <Button
-                    x:Name="Term3Btn"
-                    HorizontalOptions="Start"
-                    SemanticProperties.Hint="Shows term 3 courses."
-                    Text="Term 3"
-                    VerticalOptions="Start" />
-                <Button
-                    x:Name="Term4Btn"
-                    HorizontalOptions="Start"
-                    SemanticProperties.Hint="Shows term 4 courses."
-                    Text="Term 4"
-                    VerticalOptions="Start" />
-                <Button
-                    x:Name="Term5Btn"
-                    HorizontalOptions="Start"
-                    SemanticProperties.Hint="Shows term 5 courses."
-                    Text="Term 5"
-                    VerticalOptions="Start" />
-                <Button
-                    x:Name="Term6Btn"
-                    HorizontalOptions="Start"
-                    SemanticProperties.Hint="Shows term 6 courses."
-                    Text="Term 6"
-                    VerticalOptions="Start" />
+                <CollectionView ItemsSource="{Binding Terms}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Button
+                                Margin="5"
+                                Clicked="OnTermBtnClicked"
+                                Text="{Binding Name}" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
             </HorizontalStackLayout>
-            <Image
-                Aspect="AspectFit"
-                HeightRequest="185"
-                SemanticProperties.Description="dot net bot in a hovercraft number nine"
-                Source="dotnet_bot.png" />
-
-            <Label
-                SemanticProperties.HeadingLevel="Level1"
-                Style="{StaticResource Headline}"
-                Text="Hello, BIG FLOPPA!" />
-
-            <Label
-                SemanticProperties.Description="Welcome to dot net Multi platform App U I"
-                SemanticProperties.HeadingLevel="Level2"
-                Style="{StaticResource SubHeadline}"
-                Text="Welcome to &#10;.NET Multi-platform App UI" />
-
-
-
-
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>

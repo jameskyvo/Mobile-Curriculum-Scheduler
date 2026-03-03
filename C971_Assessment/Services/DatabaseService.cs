@@ -24,10 +24,10 @@ public class DatabaseService
 
         _dbConnection = new SQLiteAsyncConnection(databasePath);
 
+        await _dbConnection.CreateTableAsync<Term>();
         await _dbConnection.CreateTableAsync<Instructor>();
         await _dbConnection.CreateTableAsync<Assessment>();
         await _dbConnection.CreateTableAsync<Course>();
-        await _dbConnection.CreateTableAsync<Term>();
     }
 
     public async Task<int> AddAsync<T>(T item) where T : class, new()
