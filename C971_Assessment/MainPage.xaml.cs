@@ -1,4 +1,7 @@
 ﻿using C971_Assessment.Services;
+using Microsoft.Maui.Controls.Platform;
+using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 
 namespace C971_Assessment
 {
@@ -6,13 +9,39 @@ namespace C971_Assessment
     {
         private readonly DatabaseService _database;
         private readonly DatabasePopulator _dbPopulator;
+        public ObservableCollection<Term> Terms { get; set; } = new();
         public MainPage(DatabaseService database)
         {
             InitializeComponent();
             _database = database;
             _dbPopulator = new DatabasePopulator(_database);
+            BindingContext = this;
         }
 
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+            await LoadTerms();
+        }
+
+        public async Task LoadTerms()
+        {
+            var termsFromDb = await _database.GetAllAsync<Term>();
+
+            Terms.Clear();
+            foreach (Term term in termsFromDb)
+            {
+                Terms.Add(term);
+            }
+        }
+
+        private async void OnTermBtnClicked(object sender, EventArgs e)
+        {
+            var button = sender as Button;
+            var term = button.BindingContext as Term;
+
+            await DisplayAlert("Term Clicked", "You clicked the button!", "Okay");
+        }
 
         //private void OnCounterClicked(object? sender, EventArgs e)
         //{

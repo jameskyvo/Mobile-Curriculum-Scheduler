@@ -49,11 +49,11 @@ namespace C971_Assessment.Services
         internal async Task PopulateTerms()
         {
             List<Term> terms = new List<Term>
-        {
-            new Term { Name = "Term 1", Start = DateTime.UtcNow.ToShortDateString(), End = DateTime.UtcNow.AddDays(30).ToShortDateString()},
-            new Term { Name = "Term 2", Start = DateTime.UtcNow.AddDays(30).ToShortDateString(), End = DateTime.UtcNow.AddDays(60).ToShortDateString()},
-            new Term { Name = "Term 3", Start = DateTime.UtcNow.AddDays(60).ToShortDateString(), End = DateTime.UtcNow.AddDays(90).ToShortDateString()}
-        };
+            {
+                new Term { Name = "Term 1", Start = DateTime.UtcNow.ToShortDateString(), End = DateTime.UtcNow.AddDays(30).ToShortDateString()},
+                new Term { Name = "Term 2", Start = DateTime.UtcNow.AddDays(30).ToShortDateString(), End = DateTime.UtcNow.AddDays(60).ToShortDateString()},
+                new Term { Name = "Term 3", Start = DateTime.UtcNow.AddDays(60).ToShortDateString(), End = DateTime.UtcNow.AddDays(90).ToShortDateString()}
+            };
 
             foreach (Term term in terms)
             {

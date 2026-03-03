@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace C971_Assessment
 {
-    internal class Term
+    public class Term
     {
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
