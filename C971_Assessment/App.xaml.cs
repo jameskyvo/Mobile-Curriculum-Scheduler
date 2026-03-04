@@ -6,9 +6,8 @@ namespace C971_Assessment
     {
         public App(DatabaseService database)
         {
-            InitializeComponent();
             InitializeDatabase(database);
-
+            InitializeComponent();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
