@@ -21,6 +21,7 @@ namespace C971_Assessment
         protected override async void OnAppearing()
         {
             base.OnAppearing();
+            await InitializeDatabase(_database);
             await LoadTerms();
         }
 
@@ -41,6 +42,43 @@ namespace C971_Assessment
             var term = button.BindingContext as Term;
 
             await DisplayAlert("Term Clicked", "You clicked the button!", "Okay");
+        }
+
+        private async Task InitializeDatabase(DatabaseService database)
+        {
+            // Ensure DB is initialized and tables created
+            await database.Init();
+
+            // Checking each table to ensure its empty before initialization
+            var instructors = await database.GetAllAsync<Instructor>();
+            var terms = await database.GetAllAsync<Term>();
+            var courses = await database.GetAllAsync<Course>();
+            var assessments = await database.GetAllAsync<Assessment>();
+
+
+            if (instructors.Count != 0 || terms.Count != 0)
+            {
+                return;
+            }
+
+            if (courses.Count != 0 || assessments.Count != 0)
+            {
+                return;
+            }
+
+            var populator = new DatabasePopulator(database);
+
+            // Populate with 18 instructors
+            await populator.PopulateInstructors();
+
+            // Have three terms
+            await populator.PopulateTerms();
+
+            // Have a class for each instructor
+            courses = await populator.PopulateCourses();
+
+            // Have two assessments for each course, one a PA and one an OA
+            await populator.PopulateAssessments(courses);
         }
 
         //private void OnCounterClicked(object? sender, EventArgs e)
