@@ -10,6 +10,7 @@ namespace C971_Assessment
         private readonly DatabaseService _database;
         private readonly DatabasePopulator _dbPopulator;
         public ObservableCollection<Term> Terms { get; set; } = new();
+        public ObservableCollection<Course> Courses { get; set; } = new();
 
         private Term _selectedTerm;
         public Term SelectedTerm
@@ -18,6 +19,16 @@ namespace C971_Assessment
             set
             {
                 _selectedTerm = value;
+                OnPropertyChanged();
+            }
+        }
+        private Course _selectedCourse;
+        public Course SelectedCourse
+        {
+            get => _selectedCourse;
+            set
+            {
+                _selectedCourse = value;
                 OnPropertyChanged();
             }
         }
@@ -34,6 +45,7 @@ namespace C971_Assessment
             base.OnAppearing();
             await InitializeDatabase(_database);
             await LoadTerms();
+            await LoadCourses();
 
             if (Terms.Any())
             {
@@ -49,6 +61,17 @@ namespace C971_Assessment
             foreach (Term term in termsFromDb)
             {
                 Terms.Add(term);
+            }
+        }
+
+        public async Task LoadCourses()
+        {
+            var coursesFromDb = await _database.GetAllAsync<Course>();
+
+            Courses.Clear();
+            foreach (Course course in coursesFromDb)
+            {
+                Courses.Add(course);
             }
         }
 

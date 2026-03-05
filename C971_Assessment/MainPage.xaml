@@ -55,6 +55,43 @@
                 <Label>End</Label>
                 <DatePicker Date="{Binding SelectedTerm.End}" DateSelected="OnEndDateChanged" />
             </HorizontalStackLayout>
+
+            <CollectionView
+                ItemsSource="{Binding Courses}"
+                SelectedItem="{Binding SelectedCourse}"
+                SelectionMode="Single">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Margin="5"
+                            Padding="5"
+                            Stroke="Gray"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="1">
+                            <Label
+                                HorizontalOptions="Center"
+                                Text="{Binding Name}"
+                                VerticalOptions="Center" />
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal" />
+                                    <VisualState Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="LightBlue" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
