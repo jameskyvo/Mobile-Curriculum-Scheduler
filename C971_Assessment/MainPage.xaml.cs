@@ -10,6 +10,17 @@ namespace C971_Assessment
         private readonly DatabaseService _database;
         private readonly DatabasePopulator _dbPopulator;
         public ObservableCollection<Term> Terms { get; set; } = new();
+
+        private Term _selectedTerm;
+        public Term SelectedTerm
+        {
+            get => _selectedTerm;
+            set
+            {
+                _selectedTerm = value;
+                OnPropertyChanged();
+            }
+        }
         public MainPage(DatabaseService database)
         {
             InitializeComponent();
@@ -23,6 +34,11 @@ namespace C971_Assessment
             base.OnAppearing();
             await InitializeDatabase(_database);
             await LoadTerms();
+
+            if (Terms.Any())
+            {
+                SelectedTerm = Terms[0];
+            }
         }
 
         public async Task LoadTerms()
@@ -81,16 +97,32 @@ namespace C971_Assessment
             await populator.PopulateAssessments(courses);
         }
 
-        //private void OnCounterClicked(object? sender, EventArgs e)
-        //{
-        //    count++;
+        private async void OnStartDateChanged(object sender, DateChangedEventArgs e)
+        {
+            var oldDate = e.OldDate;
+            var newDate = e.NewDate;
 
-        //    if (count == 1)
-        //        CounterBtn.Text = $"Clicked {count} time";
-        //    else
-        //        CounterBtn.Text = $"Clicked {count} times";
 
-        //    SemanticScreenReader.Announce(CounterBtn.Text);
-        //}
+            // Update date in db
+            SelectedTerm.Start = newDate.ToString();
+            await _database.UpdateAsync(SelectedTerm);
+        }
+
+        private async void OnEndDateChanged(object sender, DateChangedEventArgs e)
+        {
+            var oldDate = e.OldDate;
+            var newDate = e.NewDate;
+
+            // Update date in db
+            SelectedTerm.End = newDate.ToString();
+            await _database.UpdateAsync(SelectedTerm);
+        }
+
+        private async void OnTermNameChanged(object sender, EventArgs e)
+        {
+            var entry = (Entry)sender;
+            SelectedTerm.Name = entry.Text;
+            await _database.UpdateAsync(SelectedTerm);
+        }
     }
 }

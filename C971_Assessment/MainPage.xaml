@@ -6,18 +6,56 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="30,0" Spacing="25">
-            <HorizontalStackLayout Padding="5,0" Spacing="5">
-                <CollectionView ItemsSource="{Binding Terms}">
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Button
-                                Margin="5"
-                                Clicked="OnTermBtnClicked"
-                                Text="{Binding Name}" />
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
+            <CollectionView
+                ItemsSource="{Binding Terms}"
+                SelectedItem="{Binding SelectedTerm}"
+                SelectionMode="Single">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Margin="5"
+                            Padding="5"
+                            Stroke="Gray"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="1">
+                            <Label
+                                HorizontalOptions="Center"
+                                Text="{Binding Name}"
+                                VerticalOptions="Center" />
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal" />
+                                    <VisualState Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="LightBlue" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <HorizontalStackLayout>
+                <Button Margin="5" Text="Add" />
+                <Button Margin="5" Text="Delete" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label Text="{Binding SelectedTerm.Name}" />
+                <Entry Completed="OnTermNameChanged" Placeholder="Enter Term Title" />
+                <Label>Start</Label>
+                <DatePicker Date="{Binding SelectedTerm.Start}" DateSelected="OnStartDateChanged" />
+                <Label>End</Label>
+                <DatePicker Date="{Binding SelectedTerm.End}" DateSelected="OnEndDateChanged" />
             </HorizontalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
+
