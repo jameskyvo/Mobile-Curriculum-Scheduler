@@ -48,8 +48,8 @@
             </HorizontalStackLayout>
 
             <HorizontalStackLayout>
-                <Label Text="{Binding SelectedTerm.Name}" />
-                <Entry Completed="OnTermNameChanged" Placeholder="Enter Term Title" />
+                <Label Text="Title" />
+                <Entry Completed="OnTermNameChanged" Text="{Binding SelectedTerm.Name}" />
                 <Label>Start</Label>
                 <DatePicker Date="{Binding SelectedTerm.Start}" DateSelected="OnStartDateChanged" />
                 <Label>End</Label>

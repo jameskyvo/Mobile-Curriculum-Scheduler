@@ -27,8 +27,34 @@ namespace C971_Assessment
                 }
             }
         }
-        public DateTime Start { get; set; }
-        public DateTime End { get; set; }
+
+        private DateTime _start;
+        public DateTime Start
+        {
+            get => _start;
+            set
+            {
+                if (_start != value)
+                {
+                    _start = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private DateTime _end;
+        public DateTime End
+        {
+            get => _end;
+            set
+            {
+                if (_end != value)
+                {
+                    _end = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         public event PropertyChangedEventHandler? PropertyChanged;
 

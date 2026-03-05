@@ -99,9 +99,15 @@ namespace C971_Assessment
 
         private async void OnStartDateChanged(object sender, DateChangedEventArgs e)
         {
+            if (SelectedTerm == null)
+                return;
+
             var oldDate = e.OldDate;
             var newDate = e.NewDate;
-
+            if (newDate > SelectedTerm.End)
+            {
+                SelectedTerm.End = newDate.AddDays(30);
+            }
 
             // Update date in db
             SelectedTerm.Start = newDate;
@@ -110,14 +116,18 @@ namespace C971_Assessment
 
         private async void OnEndDateChanged(object sender, DateChangedEventArgs e)
         {
+            if (SelectedTerm == null)
+                return;
+
             var oldDate = e.OldDate;
             var newDate = e.NewDate;
 
-            if (newDate > SelectedTerm.End)
+
+            if (newDate < SelectedTerm.Start)
             {
-
+                newDate = oldDate;
+                await DisplayAlert("Invalid Date", "End Date cannot be before Start Date", "Okay");
             }
-
             // Update date in db
             SelectedTerm.End = newDate;
             await _database.UpdateAsync(SelectedTerm);
