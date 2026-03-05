@@ -104,7 +104,7 @@ namespace C971_Assessment
 
 
             // Update date in db
-            SelectedTerm.Start = newDate.ToString();
+            SelectedTerm.Start = newDate;
             await _database.UpdateAsync(SelectedTerm);
         }
 
@@ -113,8 +113,13 @@ namespace C971_Assessment
             var oldDate = e.OldDate;
             var newDate = e.NewDate;
 
+            if (newDate > SelectedTerm.End)
+            {
+
+            }
+
             // Update date in db
-            SelectedTerm.End = newDate.ToString();
+            SelectedTerm.End = newDate;
             await _database.UpdateAsync(SelectedTerm);
         }
 
