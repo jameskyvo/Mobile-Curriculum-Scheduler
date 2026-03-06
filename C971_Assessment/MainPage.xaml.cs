@@ -45,7 +45,6 @@ namespace C971_Assessment
             base.OnAppearing();
             await InitializeDatabase(_database);
             await LoadTerms();
-            await LoadCourses();
 
             if (Terms.Any())
             {
@@ -61,17 +60,6 @@ namespace C971_Assessment
             foreach (Term term in termsFromDb)
             {
                 Terms.Add(term);
-            }
-        }
-
-        public async Task LoadCourses()
-        {
-            var coursesFromDb = await _database.GetAllAsync<Course>();
-
-            Courses.Clear();
-            foreach (Course course in coursesFromDb)
-            {
-                Courses.Add(course);
             }
         }
 
@@ -161,6 +149,23 @@ namespace C971_Assessment
             var entry = (Entry)sender;
             SelectedTerm.Name = entry.Text;
             await _database.UpdateAsync(SelectedTerm);
+        }
+
+        private async void LoadCourses(object sender, SelectionChangedEventArgs e)
+        {
+            var coursesFromDb = await _database.GetAllAsync<Course>();
+            Courses.Clear();
+
+            // get all courses where selected term id is equal to the courses termid
+
+
+            foreach (Course course in coursesFromDb)
+            {
+                if (course.TermId == _selectedTerm.Id)
+                {
+                    Courses.Add(course);
+                }
+            }
         }
     }
 }

@@ -9,7 +9,9 @@
             <CollectionView
                 ItemsSource="{Binding Terms}"
                 SelectedItem="{Binding SelectedTerm}"
+                SelectionChanged="LoadCourses"
                 SelectionMode="Single">
+
 
                 <CollectionView.ItemsLayout>
                     <LinearItemsLayout Orientation="Horizontal" />
