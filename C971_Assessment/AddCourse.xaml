@@ -9,25 +9,41 @@
         <Entry x:Name="CourseName" />
 
         <Label Text="Start Date" />
-        <DatePicker Date="{Binding SelectedTerm.Start}" DateSelected="OnStartDateChanged" />
+        <DatePicker
+            x:Name="StartDate"
+            Date="{Binding SelectedTerm.Start}"
+            DateSelected="OnStartDateChanged" />
 
         <Label Text="End Date" />
-        <DatePicker Date="{Binding SelectedTerm.End}" DateSelected="OnEndDateChanged" />
+        <DatePicker
+            x:Name="EndDate"
+            Date="{Binding SelectedTerm.End}"
+            DateSelected="OnEndDateChanged" />
 
         <Label Text="Course Status" />
-        <Picker x:Name="CourseStatusPicker" />
+        <Picker x:Name="CourseStatusPicker" ItemsSource="{Binding Status}" />
 
         <Label Text="Optional Notes" />
         <Entry x:Name="OptionalNotes" />
 
         <Label Text="Due Date" />
-        <DatePicker Date="{Binding SelectedTerm.End}" DateSelected="OnDueDateChanged" />
+        <DatePicker
+            x:Name="DueDate"
+            Date="{Binding SelectedTerm.End}"
+            DateSelected="OnDueDateChanged" />
 
         <Label Text="Instructor" />
-        <Picker x:Name="InstructorPicker" ItemDisplayBinding="{Binding Name}" />
+        <Picker
+            x:Name="InstructorPicker"
+            ItemDisplayBinding="{Binding Name}"
+            ItemsSource="{Binding _instructors}"
+            SelectedItem="{Binding SelectedInstructor}" />
 
         <HorizontalStackLayout>
-            <Button Margin="5" Text="Add" />
+            <Button
+                Margin="5"
+                Clicked="AddButtonClicked"
+                Text="Add" />
             <Button Margin="5" Text="Cancel" />
         </HorizontalStackLayout>
     </VerticalStackLayout>

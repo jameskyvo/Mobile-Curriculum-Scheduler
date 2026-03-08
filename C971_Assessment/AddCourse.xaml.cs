@@ -7,12 +7,14 @@ public partial class AddCourse : ContentPage
     private Term _selectedTerm;
     private DatabaseService _database;
     private List<Instructor> _instructors = new();
-	public AddCourse(Term selectedTerm, DatabaseService dbService)
+    public Instructor _selectedInstructor { get; set; }
+    public AddCourse(Term selectedTerm, DatabaseService dbService)
 	{
 		InitializeComponent();
         _selectedTerm = selectedTerm;
         _database = dbService;
         CourseStatusPicker.ItemsSource = Enum.GetValues(typeof(Status));
+        _selectedInstructor = _instructors[0];
         InstructorPicker.ItemsSource = _instructors;
     }
 
@@ -22,7 +24,6 @@ public partial class AddCourse : ContentPage
 
         CourseStatusPicker.SelectedItem = Status.Active;
         _instructors = await _database.GetAllAsync<Instructor>();
-        InstructorPicker.ItemsSource = _instructors;
         InstructorPicker.SelectedItem = _instructors[0];
     }
 
@@ -39,5 +40,29 @@ public partial class AddCourse : ContentPage
     private void OnEndDateChanged(object sender, DateChangedEventArgs e)
     {
 
+    }
+
+    private async void AddButtonClicked(object sender, EventArgs e)
+    {
+        try
+        {
+            Course course = new Course
+            {
+                Name = CourseName.Text,
+                AnticipatedStart = StartDate.Date,
+                AnticipatedEnd = EndDate.Date,
+                CourseStatus = (Status)CourseStatusPicker.SelectedItem,
+                OptionalNotes = OptionalNotes.Text,
+                DueDate = DueDate.Date,
+                InstructorId = _selectedInstructor.Id,
+                TermId = _selectedTerm.Id,
+            };
+
+            await _database.AddAsync(course);
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Error", ex.Message, "Okay");
+        }
     }
 }
