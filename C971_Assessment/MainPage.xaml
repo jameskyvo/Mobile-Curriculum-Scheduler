@@ -45,7 +45,10 @@
             </CollectionView>
 
             <HorizontalStackLayout>
-                <Button Margin="5" Text="Add" />
+                <Button
+                    Margin="5"
+                    Clicked="OpenAddCoursesPage"
+                    Text="Add" />
                 <Button Margin="5" Text="Delete" />
             </HorizontalStackLayout>
 

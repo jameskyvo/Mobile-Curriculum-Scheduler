@@ -75,4 +75,10 @@
 	  <None Include="C:\Users\james\source\repos\C971_Assessment\C971_Assessment\.editorconfig" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <MauiXaml Update="AddCourse.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
 </Project>

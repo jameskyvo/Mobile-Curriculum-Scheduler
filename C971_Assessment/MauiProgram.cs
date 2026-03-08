@@ -17,6 +17,7 @@ namespace C971_Assessment
                 });
             builder.Services.AddSingleton<DatabaseService>();
             builder.Services.AddSingleton<MainPage>();
+            builder.Services.AddTransient<AddCourse>();
 
 #if DEBUG
             builder.Logging.AddDebug();

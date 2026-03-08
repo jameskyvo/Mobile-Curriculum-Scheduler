@@ -167,5 +167,11 @@ namespace C971_Assessment
                 }
             }
         }
+
+        private async void OpenAddCoursesPage(object sender, EventArgs e)
+        {
+            var page = new AddCourse(_selectedTerm, _database);
+            await Navigation.PushAsync(page);
+        }
     }
 }
