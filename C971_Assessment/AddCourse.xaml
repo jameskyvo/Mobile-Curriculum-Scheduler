@@ -37,7 +37,8 @@
             x:Name="InstructorPicker"
             ItemDisplayBinding="{Binding Name}"
             ItemsSource="{Binding _instructors}"
-            SelectedItem="{Binding SelectedInstructor}" />
+            SelectedItem="{Binding SelectedInstructor}"
+            SelectedIndexChanged="OnInstructorChanged" />
 
         <HorizontalStackLayout>
             <Button

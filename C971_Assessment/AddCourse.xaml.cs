@@ -7,15 +7,14 @@ public partial class AddCourse : ContentPage
     private Term _selectedTerm;
     private DatabaseService _database;
     private List<Instructor> _instructors = new();
-    public Instructor _selectedInstructor { get; set; }
+    public Instructor? _selectedInstructor { get; set; }
     public AddCourse(Term selectedTerm, DatabaseService dbService)
 	{
 		InitializeComponent();
         _selectedTerm = selectedTerm;
         _database = dbService;
         CourseStatusPicker.ItemsSource = Enum.GetValues(typeof(Status));
-        _selectedInstructor = _instructors[0];
-        InstructorPicker.ItemsSource = _instructors;
+        
     }
 
     protected override async void OnAppearing()
@@ -25,6 +24,8 @@ public partial class AddCourse : ContentPage
         CourseStatusPicker.SelectedItem = Status.Active;
         _instructors = await _database.GetAllAsync<Instructor>();
         InstructorPicker.SelectedItem = _instructors[0];
+        InstructorPicker.ItemsSource = _instructors;
+        _selectedInstructor = _instructors[0];
     }
 
     private void OnDueDateChanged(object sender, DateChangedEventArgs e)
@@ -64,5 +65,10 @@ public partial class AddCourse : ContentPage
         {
             await DisplayAlert("Error", ex.Message, "Okay");
         }
+    }
+
+    private void OnInstructorChanged(object sender, EventArgs e)
+    {
+        _selectedInstructor = (Instructor)InstructorPicker.SelectedItem;
     }
 }
