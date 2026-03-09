@@ -63,6 +63,7 @@
             <CollectionView
                 ItemsSource="{Binding Courses}"
                 SelectedItem="{Binding SelectedCourse}"
+                SelectionChanged="OnCourseSelected"
                 SelectionMode="Single">
                 <CollectionView.ItemsLayout>
                     <LinearItemsLayout Orientation="Horizontal" />

@@ -173,5 +173,11 @@ namespace C971_Assessment
             var page = new AddCourse(_selectedTerm, _database);
             await Navigation.PushAsync(page);
         }
+
+        private void OnCourseSelected(object sender, SelectionChangedEventArgs e)
+        {
+            EditCourse editCourse = new EditCourse(_selectedTerm, _database, _selectedCourse);
+            Navigation.PushAsync(editCourse);
+        }
     }
 }

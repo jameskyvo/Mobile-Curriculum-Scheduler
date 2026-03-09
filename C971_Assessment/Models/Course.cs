@@ -17,7 +17,7 @@ namespace C971_Assessment
         public DateTime AnticipatedStart { get; set; }
         public DateTime AnticipatedEnd { get; set; }
         public Status CourseStatus { get; set; }
-        public string? OptionalNotes { get; set; }
+        public string OptionalNotes { get; set; } = string.Empty;
         public DateTime DueDate { get; set; }
         [NotNull]
         public int InstructorId { get; set; }

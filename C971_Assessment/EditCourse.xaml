@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="C971_Assessment.EditCourse"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Add Course">
+    <VerticalStackLayout Margin="5">
+        <Label Text="Course Name" />
+        <Entry x:Name="CourseName" />
+
+        <Label Text="Start Date" />
+        <DatePicker
+            x:Name="StartDate"
+            Date="{Binding SelectedTerm.Start}"
+            DateSelected="OnStartDateChanged" />
+
+        <Label Text="End Date" />
+        <DatePicker
+            x:Name="EndDate"
+            Date="{Binding SelectedTerm.End}"
+            DateSelected="OnEndDateChanged" />
+
+        <Label Text="Course Status" />
+        <Picker x:Name="CourseStatusPicker" ItemsSource="{Binding Status}" />
+
+        <Label Text="Optional Notes" />
+        <Entry x:Name="OptionalNotes" />
+
+        <Label Text="Due Date" />
+        <DatePicker
+            x:Name="DueDate"
+            Date="{Binding SelectedTerm.End}"
+            DateSelected="OnDueDateChanged" />
+
+        <Label Text="Instructor" />
+        <Picker
+            x:Name="InstructorPicker"
+            ItemDisplayBinding="{Binding Name}"
+            ItemsSource="{Binding _instructors}"
+            SelectedIndexChanged="OnInstructorChanged"
+            SelectedItem="{Binding SelectedInstructor}" />
+
+        <HorizontalStackLayout>
+            <Button
+                Margin="5"
+                Clicked="AddButtonClicked"
+                Text="Add" />
+            <Button Margin="5" Text="Cancel" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>
