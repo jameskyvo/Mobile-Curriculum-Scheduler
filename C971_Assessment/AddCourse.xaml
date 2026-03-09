@@ -37,15 +37,18 @@
             x:Name="InstructorPicker"
             ItemDisplayBinding="{Binding Name}"
             ItemsSource="{Binding _instructors}"
-            SelectedItem="{Binding SelectedInstructor}"
-            SelectedIndexChanged="OnInstructorChanged" />
+            SelectedIndexChanged="OnInstructorChanged"
+            SelectedItem="{Binding SelectedInstructor}" />
 
         <HorizontalStackLayout>
             <Button
                 Margin="5"
                 Clicked="AddButtonClicked"
                 Text="Add" />
-            <Button Margin="5" Text="Cancel" />
+            <Button
+                Margin="5"
+                Clicked="CancelButtonClicked"
+                Text="Cancel" />
         </HorizontalStackLayout>
     </VerticalStackLayout>
 </ContentPage>

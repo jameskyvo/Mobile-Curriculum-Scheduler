@@ -1,4 +1,5 @@
 using C971_Assessment.Services;
+using System.Threading.Tasks;
 
 namespace C971_Assessment;
 
@@ -23,9 +24,9 @@ public partial class AddCourse : ContentPage
 
         CourseStatusPicker.SelectedItem = Status.Active;
         _instructors = await _database.GetAllAsync<Instructor>();
-        InstructorPicker.SelectedItem = _instructors[0];
         InstructorPicker.ItemsSource = _instructors;
         _selectedInstructor = _instructors[0];
+        InstructorPicker.SelectedItem = _instructors[0];
     }
 
     private void OnDueDateChanged(object sender, DateChangedEventArgs e)
@@ -60,6 +61,7 @@ public partial class AddCourse : ContentPage
             };
 
             await _database.AddAsync(course);
+            await Navigation.PopToRootAsync();
         }
         catch (Exception ex)
         {
@@ -70,5 +72,10 @@ public partial class AddCourse : ContentPage
     private void OnInstructorChanged(object sender, EventArgs e)
     {
         _selectedInstructor = (Instructor)InstructorPicker.SelectedItem;
+    }
+
+    private async void CancelButtonClicked(object sender, EventArgs e)
+    {
+        await Navigation.PopToRootAsync();
     }
 }
