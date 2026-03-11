@@ -15,7 +15,6 @@ public partial class AddCourse : ContentPage
         _selectedTerm = selectedTerm;
         _database = dbService;
         CourseStatusPicker.ItemsSource = Enum.GetValues(typeof(Status));
-        
     }
 
     protected override async void OnAppearing()

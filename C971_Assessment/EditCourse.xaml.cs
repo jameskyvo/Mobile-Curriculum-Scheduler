@@ -24,6 +24,7 @@ public partial class EditCourse : ContentPage
 
         _instructors = await _database.GetAllAsync<Instructor>();
         InstructorPicker.ItemsSource = _instructors;
+        _selectedInstructor = _instructors.First(i => i.Id == _selectedCourse.InstructorId);
 
         try
         {
