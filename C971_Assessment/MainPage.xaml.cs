@@ -176,6 +176,11 @@ namespace C971_Assessment
 
         private void OnCourseSelected(object sender, SelectionChangedEventArgs e)
         {
+            if (_selectedCourse == null)
+            {
+                return;
+            }
+
             EditCourse editCourse = new EditCourse(_selectedTerm, _database, _selectedCourse);
             Navigation.PushAsync(editCourse);
         }
