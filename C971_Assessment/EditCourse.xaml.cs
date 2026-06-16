@@ -86,4 +86,9 @@ public partial class EditCourse : ContentPage
     {
         _selectedInstructor = (Instructor)InstructorPicker.SelectedItem;
     }
+
+    private void OnCancelClicked(object sender, EventArgs e)
+    {
+        Navigation.PopToRootAsync();
+    }
 }
