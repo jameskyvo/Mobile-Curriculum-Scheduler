@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="Add Course">
     <VerticalStackLayout Margin="5">
-        <Label Text="Course Name" />
+        <Label Text="Course Title" />
         <Entry x:Name="CourseName" />
 
         <Label Text="Start Date" />
@@ -45,7 +45,10 @@
                 Margin="5"
                 Clicked="AddButtonClicked"
                 Text="Add" />
-            <Button Margin="5" Text="Cancel" />
+            <Button
+                Margin="5"
+                Clicked="OnCancelClicked"
+                Text="Cancel" />
         </HorizontalStackLayout>
     </VerticalStackLayout>
 </ContentPage>
